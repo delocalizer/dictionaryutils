@@ -2,6 +2,7 @@ $schema: "http://json-schema.org/draft-04/schema#"
 
 id: "metaschema"
 title: "GDC JSON schema extension"
+type: object
 
 allOf:
   - $ref: "http://json-schema.org/draft-04/schema#"
@@ -54,6 +55,8 @@ definitions:
         type: boolean
 
   link_subgroup:
+    type: object
+    additionalProperties: false
     required:
       - exclusive
       - required
@@ -106,7 +109,7 @@ properties:
       - qc_bundle
       - TBD
 
-  unique_keys:
+  uniqueKeys:
     type: array
     items:
       type: array
@@ -123,8 +126,18 @@ properties:
     items:
       $ref: "#/definitions/validator_def"
 
-  system_properties:
+  systemProperties:
     type: array
+    items: { type: string }
+
+  program:
+    type: string
+    description: "Denotes the programs within the commons for which this schema may be used."
+
+  project:
+    type: string
+    description: "Denotes the projects within the commons for which this schema may be used."
+
   properties:
     type: object
     patternProperties:
